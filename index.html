@@ -714,43 +714,79 @@
         });
         
         // Capture and analyze frame
-        captureBtn.addEventListener('click', () => {
+        captureBtn.addEventListener('click', async () => {
             if (!cameraStream) return;
-            
+
             // Set canvas dimensions to match video
             cameraCanvas.width = cameraFeed.videoWidth;
             cameraCanvas.height = cameraFeed.videoHeight;
-            
+
             // Draw current video frame to canvas
             const ctx = cameraCanvas.getContext('2d');
             ctx.drawImage(cameraFeed, 0, 0, cameraCanvas.width, cameraCanvas.height);
-            
-            // Get image data from canvas
-            const imageData = cameraCanvas.toDataURL('image/jpeg');
-            
+
+            // Get image data from canvas as base64 (without data URL prefix)
+            const imageDataUrl = cameraCanvas.toDataURL('image/jpeg');
+            const base64Image = imageDataUrl.split(',')[1]; // remove "data:image/jpeg;base64,"
+
             // Display captured image in results section
-            document.getElementById('previewImage').src = imageData;
+            document.getElementById('previewImage').src = imageDataUrl;
+            document.getElementById('uploadContainer').classList.add('d-none');
             document.getElementById('resultsSection').classList.remove('d-none');
-            
-            // Simulate AI processing (would be replaced with actual API call)
-            setTimeout(() => {
-                // Random sample results for demo
-                const pests = ['Eggplant Beetle', 'Leaf Blight', 'Aphids', 'Spider Mites'];
-                const treatments = [
-                    'Apply neem oil spray every 7-10 days. Remove heavily infested leaves.',
-                    'Use copper fungicide. Improve air circulation around plants.',
-                    'Spray with insecticidal soap. Introduce beneficial insects like ladybugs.',
-                    'Increase humidity. Apply miticide if infestation is severe.'
-                ];
-                
-                const randomIndex = Math.floor(Math.random() * pests.length);
-                const randomConfidence = Math.floor(Math.random() * 20) + 80; // 80-100%
-                
-                document.getElementById('pestName').textContent = pests[randomIndex];
-                document.getElementById('confidenceValue').textContent = randomConfidence;
-                document.getElementById('confidenceFill').style.width = randomConfidence + '%';
-                document.getElementById('recommendation').textContent = treatments[randomIndex];
-            }, 1500);
+
+            const API_KEY = "2FmMfGi5cHminveSs1xS";
+            const MODEL_URL = `https://serverless.roboflow.com/eggplant-leaf-diseases-detection-v4ibs/1?api_key=${API_KEY}`;
+
+            try {
+                document.getElementById('pestName').textContent = "⏳ Analyzing...";
+                document.getElementById('confidenceValue').textContent = "";
+                document.getElementById('confidenceFill').style.width = "0%";
+                document.getElementById('recommendation').textContent = "";
+
+                const response = await fetch(MODEL_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: base64Image
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Inference failed: ${response.status} ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                console.log("✅ Camera Capture Inference Result:", result);
+
+                // Extract top prediction
+                const topPrediction = result.predictions && result.predictions.length > 0 
+                    ? result.predictions[0] 
+                    : { class: "Unknown", confidence: 0 };
+
+                const pestClass = topPrediction.class;
+                const confidence = Math.round(topPrediction.confidence * 100); // convert to percentage
+
+                // Define treatments mapping
+                const treatmentMap = {
+                    "mealybugs": "None Yet",
+                    "green_leaf_hopper": "None Yet",
+                    "green_peach_aphids": "None Yet"
+                };
+
+                // Fallback if class not recognized
+                const treatment = treatmentMap[pestClass] || "No specific treatment available. Consult an expert.";
+
+                // Update UI
+                document.getElementById('pestName').textContent = pestClass.replace(/_/g, ' '); // e.g., "green_leaf_hopper" → "green leaf hopper"
+                document.getElementById('confidenceValue').textContent = confidence;
+                document.getElementById('confidenceFill').style.width = confidence + '%';
+                document.getElementById('recommendation').textContent = treatment;
+
+            } catch (error) {
+                console.error("❌ Error during camera capture analysis:", error);
+                document.getElementById('pestName').textContent = "Error";
+                document.getElementById('recommendation').textContent = "Failed to analyze image: " + error.message;
+            }
         });
         
         // Clean up camera when switching tabs
