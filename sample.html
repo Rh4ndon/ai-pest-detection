@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roboflow Inference Test</title>
+</head>
+
+<body>
+    <h2>🌿 Eggplant Leaf Disease Detector</h2>
+    <form id="uploadForm">
+        <input type="file" id="image" accept="image/*" required />
+        <button type="submit">Analyze Image</button>
+    </form>
+
+    <pre id="results" style="margin-top: 20px; background: #f4f4f4; padding: 10px;"></pre>
+
+    <script>
+        const form = document.getElementById('uploadForm');
+        const resultsDiv = document.getElementById('results');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const fileInput = document.getElementById('image');
+            const file = fileInput.files[ 0 ];
+
+            if (!file) {
+                alert("Please select an image.");
+                return;
+            }
+
+            // Convert image to base64
+            const base64Image = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result.split(',')[ 1 ]); // remove data URL prefix
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+
+            const API_KEY = "2FmMfGi5cHminveSs1xS";
+            const MODEL_URL = `https://serverless.roboflow.com/eggplant-leaf-diseases-detection-v4ibs/1?api_key=${API_KEY}`;
+
+            try {
+                resultsDiv.textContent = "⏳ Analyzing...";
+
+                const response = await fetch(MODEL_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: base64Image
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Inference failed: ${response.status} ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                resultsDiv.textContent = JSON.stringify(result, null, 2);
+
+                console.log("✅ Inference Result:", result);
+
+            } catch (error) {
+                console.error("❌ Error:", error);
+                resultsDiv.textContent = "Error: " + error.message;
+            }
+        });
+    </script>
+</body>
+
+</html>
