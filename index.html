@@ -255,11 +255,18 @@
                                             <div id="confidenceFill" class="confidence-fill" style="width: 92%"></div>
                                         </div>
                                         <div class="alert alert-warning">
-                                            <h6><i class="fas fa-exclamation-triangle me-2"></i>Recommended Action:</h6>
-                                            <p id="recommendation">Apply neem oil spray every 7-10 days. Remove heavily infested leaves.</p>
+                                            <h6><i class="fas fa-exclamation-triangle me-2"></i>Recommended Action</h6>
+                                            <div id="recommendation">
+                                                <div><strong>Chemical:</strong> <span id="chemical">Loading...</span></div>
+                                                <div><strong>Biological:</strong> <span id="biological">Loading...</span></div>
+                                                <div><strong>Cultural:</strong> <span id="cultural">Loading...</span></div>
+                                            </div>
                                         </div>
-                                        <button class="btn btn-success w-100">
+                                        <button class="btn btn-success w-100" onclick="saveResultToLocal(); loadSavedResults();">
                                             <i class="fas fa-save me-2"></i>Save Results
+                                        </button>
+                                        <button class="btn btn-primary w-100 mt-2" onclick="location.reload()">
+                                            <i class="fas fa-redo me-2"></i>Refresh
                                         </button>
                                     </div>
                                 </div>
@@ -321,8 +328,8 @@
                 </div>
             </div>
             
-            <div class="row">
-                <div class="col-md-6 col-lg-4 mb-4">
+            <div class="row" id="resultsContainer">
+                <div class="col-md-6 col-lg-4 mb-4" id="result1">
                     <div class="card">
                         <img src="https://blogs.cornell.edu/livegpath/files/2022/05/Eggplant-Verticillium.jpg" class="card-img-top" alt="Eggplant plant">
                         <div class="card-body">
@@ -332,44 +339,16 @@
                                 <small class="text-muted">June 15, 2023</small>
                             </div>
                             <p class="card-text">Detected on leaves. Recommended neem oil treatment.</p>
-                            <a href="#" class="btn btn-sm btn-outline-primary">View Details</a>
+                            <button class="btn btn-sm btn-outline-primary" data-toggle="modal" data-target="#resultModal">View Details</button>
+                            <button class="btn btn-sm btn-outline-danger" data-toggle="modal" data-target="#deleteModal">Delete</button>
                         </div>
                     </div>
                 </div>
                 
-                <div class="col-md-6 col-lg-4 mb-4">
-                    <div class="card">
-                        <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Eggplant plant">
-                        <div class="card-body">
-                            <h5 class="card-title">Leaf Blight</h5>
-                            <div class="d-flex justify-content-between mb-2">
-                                <span class="badge bg-warning text-dark">85% Confidence</span>
-                                <small class="text-muted">June 5, 2023</small>
-                            </div>
-                            <p class="card-text">Fungal infection detected. Recommended copper fungicide.</p>
-                            <a href="#" class="btn btn-sm btn-outline-primary">View Details</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-md-6 col-lg-4 mb-4">
-                    <div class="card">
-                        <img src="https://cdn.morningchores.com/wp-content/uploads/2021/08/eggplant-pest.jpg" class="card-img-top" alt="Eggplant plant">
-                        <div class="card-body">
-                            <h5 class="card-title">Aphids</h5>
-                            <div class="d-flex justify-content-between mb-2">
-                                <span class="badge bg-danger">78% Confidence</span>
-                                <small class="text-muted">May 28, 2023</small>
-                            </div>
-                            <p class="card-text">Small aphid colony detected. Recommended insecticidal soap.</p>
-                            <a href="#" class="btn btn-sm btn-outline-primary">View Details</a>
-                        </div>
-                    </div>
-                </div>
             </div>
             
             <div class="text-center mt-3">
-                <a href="#" class="btn btn-outline-success">
+                <a href="#results" class="btn btn-outline-success">
                     <i class="fas fa-history me-2"></i>View All Results
                 </a>
             </div>
@@ -380,18 +359,18 @@
             <div class="row">
                 <div class="col-lg-6 mb-4 mb-lg-0">
                     <h2 class="fw-bold mb-4">About Our System</h2>
-                    <p>Our Eggplant Pest Detection System uses advanced Artificial Neural Networks (ANN) to identify pests affecting your eggplant crops with high accuracy. The system was developed as part of a capstone project at Isabela State University to help farmers manage pest problems more effectively.</p>
-                    <p>By combining deep learning with agricultural expertise, we provide:</p>
+                    <p>Our Eggplant Pest Detection System is powered by an <strong>Artificial Neural Network (ANN)</strong> — the core technology behind our capstone project at Isabela State University - San Mateo. This deep learning model mimics the human brain’s pattern recognition capability to accurately classify pests from images of eggplant leaves and stems.</p>
+                    <p>We trained and deployed our ANN model using <strong>Roboflow</strong>, which provided the tools to preprocess field-collected images, augment data for robustness, and deploy a scalable inference API. The result is a practical tool that brings cutting-edge AI directly to farmers’ fingertips.</p>
                     <ul class="list-group list-group-flush mb-4">
-                        <li class="list-group-item bg-transparent"><i class="fas fa-check-circle text-success me-2"></i>Accurate pest identification (up to 99% accuracy)</li>
-                        <li class="list-group-item bg-transparent"><i class="fas fa-check-circle text-success me-2"></i>Immediate treatment recommendations</li>
-                        <li class="list-group-item bg-transparent"><i class="fas fa-check-circle text-success me-2"></i>Reduced pesticide overuse</li>
-                        <li class="list-group-item bg-transparent"><i class="fas fa-check-circle text-success me-2"></i>Historical data tracking</li>
+                        <li class="list-group-item bg-transparent"><i class="fas fa-brain text-primary me-2"></i><strong>ANN-Powered Detection</strong> – Learns complex visual patterns to identify pests with high precision.</li>
+                        <li class="list-group-item bg-transparent"><i class="fas fa-sync-alt text-success me-2"></i><strong>Real-Time Analysis</strong> – Get instant results via Roboflow’s cloud-hosted inference engine.</li>
+                        <li class="list-group-item bg-transparent"><i class="fas fa-spray-can text-warning me-2"></i><strong>Smart Treatment Plans</strong> – Tailored chemical, biological, and cultural recommendations per pest.</li>
+                        <li class="list-group-item bg-transparent"><i class="fas fa-history text-info me-2"></i><strong>Personal Pest Log</strong> – Track detections over time to monitor crop health and intervention effectiveness.</li>
                     </ul>
-                    <p>The system is designed specifically for small-scale farmers, with a mobile-friendly interface that works even in areas with limited internet connectivity.</p>
+                    <p>Designed specifically for smallholder farmers, our mobile-friendly web app requires minimal data and works reliably even on low-bandwidth connections — bringing university-grade AI research into real-world farming environments.</p>
                 </div>
                 <div class="col-lg-6">
-                    <div class="card h-100">
+                    <div class="card h-50">
                         <div class="card-body">
                             <h5 class="card-title">Development Team</h5>
                             <div class="row">
@@ -400,8 +379,8 @@
                                         <div class="flex-shrink-0">
                                             <i class="fas fa-user-circle fa-3x text-muted"></i>
                                         </div>
-                                        <div class="flex-grow-1 ms-3">
-                                            <h6 class="mb-0">Cindy O. Damatan</h6>
+                                       <div class="flex-grow-1 ms-3">
+                                            <h6 class="mb-0">Princess A. Pabro</h6>
                                             <small class="text-muted">Lead Developer</small>
                                         </div>
                                     </div>
@@ -411,9 +390,11 @@
                                         <div class="flex-shrink-0">
                                             <i class="fas fa-user-circle fa-3x text-muted"></i>
                                         </div>
-                                        <div class="flex-grow-1 ms-3">
-                                            <h6 class="mb-0">Princess A. Pabro</h6>
-                                            <small class="text-muted">UI/UX Designer</small>
+                                        
+
+                                         <div class="flex-grow-1 ms-3">
+                                            <h6 class="mb-0">Lorielyn F. Peralta</h6>
+                                            <small class="text-muted">Data Scientist</small>
                                         </div>
                                     </div>
                                 </div>
@@ -423,8 +404,8 @@
                                             <i class="fas fa-user-circle fa-3x text-muted"></i>
                                         </div>
                                         <div class="flex-grow-1 ms-3">
-                                            <h6 class="mb-0">Lorielyn F. Peralta</h6>
-                                            <small class="text-muted">Data Scientist</small>
+                                            <h6 class="mb-0">Cindy O. Damatan</h6>
+                                            <small class="text-muted">UI/UX Designer</small>
                                         </div>
                                     </div>
                                 </div>
@@ -433,7 +414,7 @@
                             <h5 class="card-title mt-3">Project Details</h5>
                             <p><strong>Institution:</strong> Isabela State University - San Mateo</p>
                             <p><strong>Degree Program:</strong> Bachelor of Science in Information Technology</p>
-                            <p><strong>Completion Date:</strong> March 2025</p>
+                            <!--p><strong>Completion Date:</strong> 2025</!--p-->
                         </div>
                     </div>
                 </div>
@@ -448,18 +429,18 @@
                 <div class="col-lg-6 mb-4 mb-lg-0">
                     <h5 class="text-uppercase mb-4">Eggplant Pest Detector</h5>
                     <p>An AI-powered solution for eggplant farmers to detect and manage pest problems effectively.</p>
-                    <div class="mt-4">
+                    <!--div class="mt-4">
                         <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
                         <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
                         <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
-                    </div>
+                    </!--div-->
                 </div>
              
                 <div class="col-lg-6 col-md-6 mb-4 mb-md-0">
                     <h5 class="text-uppercase mb-4">Contact</h5>
                     <ul class="list-unstyled">
                         <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> San Mateo, Isabela, Philippines</li>
-                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> info@taropestdetector.edu</li>
+                        <!--li class="mb-2"><i class="fas fa-envelope me-2"></i> info@taropestdetector.edu</!--li-->
                         <li class="mb-2"><i class="fas fa-phone me-2"></i> +63 123 456 7890</li>
                     </ul>
                 </div>
@@ -554,10 +535,243 @@
         </div>
     </div>
 
+   <!-- Result Modal -->
+    <div class="modal fade" id="resultModal" tabindex="-1" aria-labelledby="resultModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="resultModalLabel">Detection Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="card result-card">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0">Detection Results</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3 mb-md-0">
+                                    <img id="showPreviewImage" src="#" alt="Uploaded Image" class="img-fluid pest-image rounded">
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>Detected Pest: <span id="showPestName" class="text-success">Eggplant Beetle</span></h5>
+                                    <p class="mb-2">Confidence: <span id="showConfidenceValue">92</span>%</p>
+                                    <div class="confidence-meter mb-3">
+                                        <div id="showConfidenceFill" class="confidence-fill" style="width: 92%"></div>
+                                    </div>
+                                    <div class="alert alert-warning">
+                                        <h6><i class="fas fa-exclamation-triangle me-2"></i>Recommended Action</h6>
+                                        <div id="showRecommendation">
+                                            <div><strong>Chemical:</strong> <span id="showChemical">Loading...</span></div>
+                                            <div><strong>Biological:</strong> <span id="showBiological">Loading...</span></div>
+                                            <div><strong>Cultural:</strong> <span id="showCultural">Loading...</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-labelledby="deleteConfirmModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" id="deleteConfirmModalLabel">
+                        <i class="fas fa-trash-alt me-2"></i>Confirm Deletion
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to delete this pest detection result?</p>
+                    <p class="text-muted small">This action cannot be undone.</p>
+                    <div class="alert alert-warning" id="deleteTargetInfo">
+                        <!-- Dynamically populated with pest name and date -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>Cancel
+                    </button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+                        <i class="fas fa-trash-alt me-1"></i>Delete Permanently
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Bootstrap JS Bundle with Popper -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="show-alert.js"></script>
     <script>
+        // Load saved results when the page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSavedResults();
+
+            // Initialize the delete modal button listener
+            document.getElementById('confirmDeleteBtn').addEventListener('click', function() {
+                if (resultToDeleteIndex !== null) {
+                    let savedResults = JSON.parse(localStorage.getItem('savedResults')) || [];
+                    savedResults.splice(resultToDeleteIndex, 1); // Remove the item
+                    localStorage.setItem('savedResults', JSON.stringify(savedResults));
+                    loadSavedResults(); // Reload the list
+
+                    // Hide the modal
+                    const deleteModal = bootstrap.Modal.getInstance(document.getElementById('deleteConfirmModal'));
+                    deleteModal.hide();
+
+                    // Show a success toast/alert
+                    showAlert('Result deleted successfully!', 'success');
+
+                    // Reset the global variable
+                    resultToDeleteIndex = null;
+                }
+            });
+        });
+        function loadSavedResults() {
+            // Get the container where results will be displayed
+            const resultsContainer = document.getElementById('resultsContainer');
+            
+            // Clear any existing content (like the sample card)
+            resultsContainer.innerHTML = '';
+
+            // Retrieve saved results from localStorage
+            let savedResults = JSON.parse(localStorage.getItem('savedResults')) || [];
+
+            // If no results, show a message
+            if (savedResults.length === 0) {
+                resultsContainer.innerHTML = '<div class="col-12"><div class="alert alert-info text-center">No saved results yet. Go to the "Detect Pests" section to analyze an image.</div></div>';
+                return;
+            }
+
+            // Loop through each saved result and create a card
+            savedResults.forEach((result, index) => {
+                // Create a unique ID for each result card (useful for deletion)
+                const cardId = `savedResult-${index}`;
+
+                // Create the HTML for the card
+                const cardHTML = `
+                    <div class="col-md-6 col-lg-4 mb-4" id="${cardId}">
+                        <div class="card">
+                            <img src="${result.image || 'https://via.placeholder.com/300x200?text=No+Image'}" class="card-img-top" alt="Detected Pest" onerror="this.src='https://via.placeholder.com/300x200?text=Load+Error'">
+                            <div class="card-body">
+                                <h5 class="card-title">${result.pestName}</h5>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge bg-${getBadgeColor(result.confidence)}">${result.confidence}% Confidence</span>
+                                    <small class="text-muted">${result.timestamp}</small>
+                                </div>
+                                <p class="card-text">Chemical: ${result.chemical.substring(0, 50)}...</p>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-outline-primary view-details-btn" data-toggle="modal" data-target="#resultModal" data-index="${index}">
+                                        View Details
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger delete-btn" data-index="${index}">
+                                        Delete
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Append the card to the container
+                resultsContainer.innerHTML += cardHTML;
+            });
+
+            // Add event listeners to the "View Details" and "Delete" buttons
+            document.querySelectorAll('.view-details-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    showResultDetails(savedResults[index]);
+                });
+            });
+
+            document.querySelectorAll('.delete-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    deleteResult(index);
+                });
+            });
+        }
+
+        // Helper function to determine badge color based on confidence
+        function getBadgeColor(confidence) {
+            if (confidence >= 80) return 'success';
+            if (confidence >= 60) return 'warning';
+            return 'danger';
+        }
+
+        // Function to show detailed result in a modal (optional, but recommended)
+       function showResultDetails(result) {
+            // Populate the modal fields
+            document.getElementById('showPreviewImage').src = result.image || 'https://via.placeholder.com/300x200?text=No+Image';
+            document.getElementById('showPreviewImage').onerror = function() {
+                this.src = 'https://via.placeholder.com/300x200?text=Load+Error';
+            };
+            document.getElementById('showPestName').textContent = result.pestName;
+            document.getElementById('showPestName').className = 'text-success'; // Reset class
+            document.getElementById('showConfidenceValue').textContent = result.confidence;
+            document.getElementById('showConfidenceFill').style.width = result.confidence + '%';
+
+            // Update treatment recommendations
+            document.getElementById('showChemical').textContent = result.chemical || "N/A";
+            document.getElementById('showBiological').textContent = result.biological || "N/A";
+            document.getElementById('showCultural').textContent = result.cultural || "N/A";
+
+            // Show the modal using Bootstrap's JavaScript API
+            const resultModal = new bootstrap.Modal(document.getElementById('resultModal'));
+            resultModal.show();
+        }
+
+        // Function to delete a specific result
+        // Variable to store the index of the result to be deleted
+        let resultToDeleteIndex = null;
+        function deleteResult(index) {
+            resultToDeleteIndex = index; // Store the index globally for the modal button to access
+
+            // Get the result data to display in the modal
+            let savedResults = JSON.parse(localStorage.getItem('savedResults')) || [];
+            const result = savedResults[index];
+
+            // Populate the modal with info about the item to be deleted
+            const deleteTargetInfo = document.getElementById('deleteTargetInfo');
+            deleteTargetInfo.innerHTML = `
+                <strong>Pest:</strong> ${result.pestName}<br>
+                <strong>Date:</strong> ${result.timestamp}<br>
+                <strong>Confidence:</strong> ${result.confidence}%
+            `;
+
+            // Show the modal
+            const deleteModal = new bootstrap.Modal(document.getElementById('deleteConfirmModal'));
+            deleteModal.show();
+        }
+
+        function saveResultToLocal() {
+                const resultData = {
+                pestName: document.getElementById('pestName').textContent,
+                confidence: document.getElementById('confidenceValue').textContent,
+                chemical: document.getElementById('chemical').textContent,
+                biological: document.getElementById('biological').textContent,
+                cultural: document.getElementById('cultural').textContent,
+                timestamp: new Date().toLocaleString(),
+                image: document.getElementById('previewImage').src // Save the image!
+            };
+
+            let savedResults = JSON.parse(localStorage.getItem('savedResults')) || [];
+            savedResults.unshift(resultData);
+            localStorage.setItem('savedResults', JSON.stringify(savedResults));
+
+            loadSavedResults(); // Reload the list to show the new item immediately
+            showAlert('Result saved successfully!', 'success');
+        }
         // Simple image upload preview functionality
         document.getElementById('imageUpload').addEventListener('change', async function(e) {
             const file = e.target.files[0];
@@ -589,8 +803,9 @@
                 document.getElementById('pestName').textContent = "⏳ Analyzing...";
                 document.getElementById('confidenceValue').textContent = "";
                 document.getElementById('confidenceFill').style.width = "0%";
-                document.getElementById('recommendation').textContent = "";
-
+                document.getElementById('chemical').textContent = "Loading...";
+                document.getElementById('biological').textContent = "Loading...";
+                document.getElementById('cultural').textContent = "Loading...";
                 const response = await fetch(MODEL_URL, {
                     method: "POST",
                     headers: {
@@ -616,9 +831,21 @@
 
                 // Define treatments mapping
                 const treatmentMap = {
-                    "mealybugs": "None Yet",
-                    "green_leaf_hopper": "None Yet",
-                    "green_peach_aphids": "None Yet"
+                    "mealybugs": {
+                        "Chemical": "Apply Buprofezin, Acetamiprid, or mineral oils. Target undersides of leaves and stems. Rotate chemicals to prevent resistance.",
+                        "Biological": "Release natural predators like Cryptolaemus montrouzieri (ladybird beetle) or parasitic wasps (Anagyrus spp.).",
+                        "Cultural": "Remove heavily infested parts. Control ant populations that protect mealybugs. Use strong water spray to dislodge nymphs."
+                    },
+                    "green_leaf_hopper": {
+                        "Chemical": "Spray insecticides like Buprofezin, Imidacloprid, or Dinotefuran when infestation is high. Focus on the undersides of leaves.",
+                        "Biological": "Conserve natural predators such as spiders, green lacewings, and lady beetles. Avoid broad-spectrum insecticides that kill them.",
+                        "Cultural": "Remove weed hosts. Use yellow sticky traps to monitor adult populations. Practice field sanitation by removing crop residues."
+                    },
+                    "green_peach_aphids": {
+                        "Chemical": "Use selective insecticides like Acetamiprid, Imidacloprid, or Flonicamid. Avoid excessive use to prevent resistance.",
+                        "Biological": "Introduce or conserve beneficial insects like ladybugs, lacewings, and hoverfly larvae. Aphidius colemani is a highly effective parasitic wasp.",
+                        "Cultural": "Use reflective mulches to deter aphids. Remove infected leaves to control virus spread. Plant trap crops to attract aphids away from eggplants."
+                    }
                 };
 
                 // Fallback if class not recognized
@@ -628,7 +855,17 @@
                 document.getElementById('pestName').textContent = pestClass.replace(/_/g, ' '); // e.g., "green_leaf_hopper" → "green leaf hopper"
                 document.getElementById('confidenceValue').textContent = confidence;
                 document.getElementById('confidenceFill').style.width = confidence + '%';
-                document.getElementById('recommendation').textContent = treatment;
+                // Only update detailed treatments if pestClass exists in treatmentMap
+                if (treatmentMap[pestClass]) {
+                    document.getElementById('chemical').textContent = treatmentMap[pestClass]["Chemical"];
+                    document.getElementById('biological').textContent = treatmentMap[pestClass]["Biological"];
+                    document.getElementById('cultural').textContent = treatmentMap[pestClass]["Cultural"];
+                } else {
+                    // Optionally, clear or set fallback text for each section
+                    document.getElementById('chemical').textContent = "N/A";
+                    document.getElementById('biological').textContent = "N/A";
+                    document.getElementById('cultural').textContent = "N/A";
+                }
 
             } catch (error) {
                 console.error("❌ Error:", error);
@@ -741,7 +978,10 @@
                 document.getElementById('pestName').textContent = "⏳ Analyzing...";
                 document.getElementById('confidenceValue').textContent = "";
                 document.getElementById('confidenceFill').style.width = "0%";
-                document.getElementById('recommendation').textContent = "";
+                document.getElementById('chemical').textContent = "Loading...";
+                document.getElementById('biological').textContent = "Loading...";
+                document.getElementById('cultural').textContent = "Loading...";
+
 
                 const response = await fetch(MODEL_URL, {
                     method: "POST",
@@ -768,10 +1008,23 @@
 
                 // Define treatments mapping
                 const treatmentMap = {
-                    "mealybugs": "None Yet",
-                    "green_leaf_hopper": "None Yet",
-                    "green_peach_aphids": "None Yet"
+                    "mealybugs": {
+                        "Chemical": "Apply Buprofezin, Acetamiprid, or mineral oils. Target undersides of leaves and stems. Rotate chemicals to prevent resistance.",
+                        "Biological": "Release natural predators like Cryptolaemus montrouzieri (ladybird beetle) or parasitic wasps (Anagyrus spp.).",
+                        "Cultural": "Remove heavily infested parts. Control ant populations that protect mealybugs. Use strong water spray to dislodge nymphs."
+                    },
+                    "green_leaf_hopper": {
+                        "Chemical": "Spray insecticides like Buprofezin, Imidacloprid, or Dinotefuran when infestation is high. Focus on the undersides of leaves.",
+                        "Biological": "Conserve natural predators such as spiders, green lacewings, and lady beetles. Avoid broad-spectrum insecticides that kill them.",
+                        "Cultural": "Remove weed hosts. Use yellow sticky traps to monitor adult populations. Practice field sanitation by removing crop residues."
+                    },
+                    "green_peach_aphids": {
+                        "Chemical": "Use selective insecticides like Acetamiprid, Imidacloprid, or Flonicamid. Avoid excessive use to prevent resistance.",
+                        "Biological": "Introduce or conserve beneficial insects like ladybugs, lacewings, and hoverfly larvae. Aphidius colemani is a highly effective parasitic wasp.",
+                        "Cultural": "Use reflective mulches to deter aphids. Remove infected leaves to control virus spread. Plant trap crops to attract aphids away from eggplants."
+                    }
                 };
+
 
                 // Fallback if class not recognized
                 const treatment = treatmentMap[pestClass] || "No specific treatment available. Consult an expert.";
@@ -780,7 +1033,17 @@
                 document.getElementById('pestName').textContent = pestClass.replace(/_/g, ' '); // e.g., "green_leaf_hopper" → "green leaf hopper"
                 document.getElementById('confidenceValue').textContent = confidence;
                 document.getElementById('confidenceFill').style.width = confidence + '%';
-                document.getElementById('recommendation').textContent = treatment;
+                // Only update detailed treatments if pestClass exists in treatmentMap
+                if (treatmentMap[pestClass]) {
+                    document.getElementById('chemical').textContent = treatmentMap[pestClass]["Chemical"];
+                    document.getElementById('biological').textContent = treatmentMap[pestClass]["Biological"];
+                    document.getElementById('cultural').textContent = treatmentMap[pestClass]["Cultural"];
+                } else {
+                    // Optionally, clear or set fallback text for each section
+                    document.getElementById('chemical').textContent = "N/A";
+                    document.getElementById('biological').textContent = "N/A";
+                    document.getElementById('cultural').textContent = "N/A";
+                }
 
             } catch (error) {
                 console.error("❌ Error during camera capture analysis:", error);
